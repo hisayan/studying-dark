@@ -26,3 +26,23 @@ html.studying-dark iframe {
 .video-js.vjs-has-started.vjs-playing .vjs-control-bar:hover {
   opacity: 1 !important;
 }
+/* 再生ボタンを押した直後は、マウスがバー上に止まっていても隠し続ける。
+   バーから一度マウスが離れたら解除される（content.js）。 */
+.video-js.vjs-has-started.vjs-playing.studying-dark-suppress-bar .vjs-control-bar,
+.video-js.vjs-has-started.vjs-playing.studying-dark-suppress-bar .vjs-control-bar:hover {
+  opacity: 0 !important;
+}
+
+/* 一時停止中は、プレイヤーにマウスを乗せたらコントロールバーを表示する。
+   Video.js が vjs-user-inactive で隠していても、ホバーで戻す。 */
+.video-js.vjs-has-started.vjs-paused:hover .vjs-control-bar,
+.video-js.vjs-has-started.vjs-paused .vjs-control-bar:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: opacity 0.3s ease;
+}
+.video-js.vjs-has-started.vjs-paused:hover .vjs-control-bar *,
+.video-js.vjs-has-started.vjs-paused .vjs-control-bar:hover * {
+  pointer-events: auto !important;
+}
