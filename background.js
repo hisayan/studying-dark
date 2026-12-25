@@ -26,7 +26,7 @@ async function syncUaRule() {
             ],
           },
           condition: {
-            urlFilter: '||studying.jp',
+            urlFilter: '||member.studying.jp',
             resourceTypes: [
               'main_frame',
               'sub_frame',

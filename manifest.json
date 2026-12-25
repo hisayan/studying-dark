@@ -24,8 +24,7 @@
         "content.js"
       ],
       "matches": [
-        "https://member.studying.jp/*",
-        "https://studying.jp/*"
+        "https://member.studying.jp/*"
       ],
       "run_at": "document_start"
     },
@@ -35,8 +34,7 @@
         "ua-spoof.js"
       ],
       "matches": [
-        "https://member.studying.jp/*",
-        "https://studying.jp/*"
+        "https://member.studying.jp/*"
       ],
       "run_at": "document_start",
       "world": "MAIN"
@@ -44,8 +42,7 @@
   ],
   "description": "STUDYing をダーク表示にする。動画と画像は元の色のまま、色分けも保つ。iPhone 偽装でモバイル表示にもできる。",
   "host_permissions": [
-    "https://member.studying.jp/*",
-    "https://studying.jp/*"
+    "https://member.studying.jp/*"
   ],
   "icons": {
     "128": "icons/icon128.png",
@@ -58,5 +55,5 @@
     "storage",
     "declarativeNetRequest"
   ],
-  "version": "1.2.1"
+  "version": "1.2.2"
 }
