@@ -1,0 +1,62 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "STUDYing Dark"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-dark": {
+      "description": "ダーク表示の切り替え",
+      "suggested_key": {
+        "default": "Alt+D"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://member.studying.jp/*",
+        "https://studying.jp/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "all_frames": true,
+      "js": [
+        "ua-spoof.js"
+      ],
+      "matches": [
+        "https://member.studying.jp/*",
+        "https://studying.jp/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "description": "STUDYing をダーク表示にする。動画と画像は元の色のまま、色分けも保つ。iPhone 偽装でモバイル表示にもできる。",
+  "host_permissions": [
+    "https://member.studying.jp/*",
+    "https://studying.jp/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "STUDYing Dark",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "version": "1.2.1"
+}

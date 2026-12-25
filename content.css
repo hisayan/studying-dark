@@ -1,0 +1,28 @@
+/* STUDYing Dark
+   ページ全体を色反転 + 色相回転でダーク化する。
+   白背景 -> 黒、黒文字 -> 白、赤・青・緑・オレンジの色分けは色相が保たれる。
+   動画・画像・canvas は再反転して元の色に戻す。 */
+
+html.studying-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.96) contrast(0.96);
+  background: #111;
+}
+
+html.studying-dark video,
+html.studying-dark img,
+html.studying-dark canvas,
+html.studying-dark iframe {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Video.js コントロールバー:
+   再生中はマウスの動きに関係なく隠す。下端のバー領域に
+   マウスを乗せたときだけ表示する。一時停止中は通常表示。 */
+.video-js.vjs-has-started.vjs-playing .vjs-control-bar {
+  opacity: 0 !important;
+  visibility: visible !important;
+  transition: opacity 0.3s ease;
+}
+.video-js.vjs-has-started.vjs-playing .vjs-control-bar:hover {
+  opacity: 1 !important;
+}

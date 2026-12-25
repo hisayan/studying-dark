@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    font-family: -apple-system, sans-serif;
+    width: 240px;
+    margin: 0;
+    padding: 14px 16px;
+    background: #1c1c1e;
+    color: #f2f2f7;
+  }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 8px 0;
+  }
+  input[type="checkbox"] { width: 18px; height: 18px; }
+  p { font-size: 12px; color: #aeaeb2; margin: 10px 0 0; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>STUDYing Dark</h1>
+  <label>
+    <input type="checkbox" id="toggle">
+    ダーク表示
+  </label>
+  <label>
+    <input type="checkbox" id="ua-toggle">
+    モバイル表示（iPhone 偽装）
+  </label>
+  <p>Alt+D でもダーク表示を切り替えられるよ。動画と画像は元の色のまま。モバイル表示の切り替え後はページを再読み込みしてね。</p>
+  <script src="popup.js"></script>
+</body>
+</html>
