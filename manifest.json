@@ -40,7 +40,7 @@
       "world": "MAIN"
     }
   ],
-  "description": "STUDYing をダーク表示にする。動画と画像は元の色のまま、色分けも保つ。iPhone 偽装でモバイル表示にもできる。",
+  "description": "STUDYing をダーク表示にする。動画と画像は元の色のまま、色分けも保つ。モバイルモードにもできる。",
   "host_permissions": [
     "https://member.studying.jp/*"
   ],
@@ -55,5 +55,5 @@
     "storage",
     "declarativeNetRequest"
   ],
-  "version": "1.2.2"
+  "version": "1.2.3"
 }
