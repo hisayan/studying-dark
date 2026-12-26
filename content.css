@@ -41,11 +41,22 @@ html.studying-dark .redactor-editor:where(:not(.redactor-editor-qa)) strong {
 .video-js.vjs-has-started.vjs-playing .vjs-control-bar:hover {
   opacity: 1 !important;
 }
+/* 見えていない間はボタンがクリックに反応しないようにする。
+   バー自体はホバー検知のため pointer-events を残し、中身だけ止める。 */
+.video-js.vjs-has-started.vjs-playing .vjs-control-bar * {
+  pointer-events: none !important;
+}
+.video-js.vjs-has-started.vjs-playing .vjs-control-bar:hover * {
+  pointer-events: auto !important;
+}
 /* 再生ボタンを押した直後は、マウスがバー上に止まっていても隠し続ける。
    バーから一度マウスが離れたら解除される（content.js）。 */
 .video-js.vjs-has-started.vjs-playing.studying-dark-suppress-bar .vjs-control-bar,
 .video-js.vjs-has-started.vjs-playing.studying-dark-suppress-bar .vjs-control-bar:hover {
   opacity: 0 !important;
+}
+.video-js.vjs-has-started.vjs-playing.studying-dark-suppress-bar .vjs-control-bar * {
+  pointer-events: none !important;
 }
 
 /* 一時停止中は、プレイヤーにマウスを乗せたらコントロールバーを表示する。
