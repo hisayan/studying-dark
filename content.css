@@ -59,6 +59,7 @@ html.studying-dark .redactor-editor:where(:not(.redactor-editor-qa)) strong {
   pointer-events: none !important;
 }
 
+
 /* 一時停止中は、プレイヤーにマウスを乗せたらコントロールバーを表示する。
    Video.js が vjs-user-inactive で隠していても、ホバーで戻す。 */
 .video-js.vjs-has-started.vjs-paused:hover .vjs-control-bar,
