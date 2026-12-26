@@ -3,16 +3,31 @@
    白背景 -> 黒、黒文字 -> 白、赤・青・緑・オレンジの色分けは色相が保たれる。
    動画・画像・canvas は再反転して元の色に戻す。 */
 
+/* filter は html に掛ける（body に掛けると分割表示の固定配置が崩れて真っ黒になる）。
+   body の背景はビューポートに伝播して反転されないため透明にし、
+   html の暗い背景をそのまま見せる。 */
 html.studying-dark {
   filter: invert(1) hue-rotate(180deg) brightness(0.96) contrast(0.96);
-  background: #111;
+  /* html の背景も filter で反転される。暗く見せたいので明るい色を指定する。 */
+  background: #eee !important;
 }
+
+html.studying-dark body {
+  background-color: transparent !important;
+}
+
 
 html.studying-dark video,
 html.studying-dark img,
 html.studying-dark canvas,
 html.studying-dark iframe {
   filter: invert(1) hue-rotate(180deg);
+}
+
+/* WEB テキストの strong は、反転後に少し明るくして読みやすくする。
+   反転前に暗くすると反転後は明るくなる。色味は保たれる。 */
+html.studying-dark .redactor-editor:where(:not(.redactor-editor-qa)) strong {
+  filter: brightness(0.72);
 }
 
 /* Video.js コントロールバー:
